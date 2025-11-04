@@ -32,7 +32,7 @@ layout: default
   <section aria-labelledby="exp">
     <h2 id="exp">Опыт работы</h2>
     {% for job in site.data.resume.experience %}
-      <article class="job" itemscope itemtype="https://schema.org/OrganizationRole">
+      <article class="job" itemprop="hasOccupation" itemscope itemtype="https://schema.org/OrganizationRole">
         <h3><span itemprop="roleName">{{ job.role }}</span> — <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ job.company }}</span></span></h3>
         <time class="period" itemprop="startDate" datetime="{{ job.period | split: ' — ' | first }}">{{ job.period }}</time>
         <ul>{% for d in job.details %}<li>{{ d }}</li>{% endfor %}</ul>
