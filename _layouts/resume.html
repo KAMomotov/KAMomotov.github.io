@@ -1,0 +1,72 @@
+---
+layout: default
+---
+<main class="resume" itemscope itemtype="https://schema.org/Person" aria-label="Резюме">
+  <header class="resume__header">
+    <h1 itemprop="name">{{ site.data.resume.full_name }}</h1>
+    <p class="headline" itemprop="jobTitle">{{ site.data.resume.headline }}</p>
+    <address class="contacts">
+      <ul>
+        {% if site.data.resume.contacts.email %}<li><a itemprop="email" href="mailto:{{ site.data.resume.contacts.email }}">{{ site.data.resume.contacts.email }}</a></li>{% endif %}
+        {% if site.data.resume.contacts.phone %}<li><a itemprop="telephone" href="tel:{{ site.data.resume.contacts.phone | replace: ' ', '' }}">{{ site.data.resume.contacts.phone }}</a></li>{% endif %}
+        {% if site.data.resume.contacts.telegram %}<li><a rel="me" href="https://t.me/{{ site.data.resume.contacts.telegram | remove: '@' }}">Telegram: {{ site.data.resume.contacts.telegram }}</a></li>{% endif %}
+      </ul>
+    </address>
+  </header>
+
+  <section aria-labelledby="goals">
+    <h2 id="goals">Цели</h2>
+    <ul>
+      {% for g in site.data.resume.goals %}<li>{{ g }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Навыки</h2>
+    <h3>Разработка и поддержка ПО</h3>
+    <p>{{ site.data.resume.skills.software | join: ", " }}</p>
+    <h3>Pro AV и интеграция</h3>
+    <p>{{ site.data.resume.skills.pro_av | join: ", " }}</p>
+  </section>
+
+  <section aria-labelledby="exp">
+    <h2 id="exp">Опыт работы</h2>
+    {% for job in site.data.resume.experience %}
+      <article class="job" itemprop="hasOccupation" itemscope itemtype="https://schema.org/OrganizationRole">
+        <h3><span itemprop="roleName">{{ job.role }}</span> — <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ job.company }}</span></span></h3>
+        <time class="period" itemprop="startDate" datetime="{{ job.period | split: ' — ' | first }}">{{ job.period }}</time>
+        <ul>{% for d in job.details %}<li>{{ d }}</li>{% endfor %}</ul>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section aria-labelledby="edu">
+    <h2 id="edu">Образование</h2>
+    <ul>
+      {% for e in site.data.resume.education %}
+        <li itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
+          <strong itemprop="credentialCategory">{{ e.degree }}</strong> 
+          (<time itemprop="educationalLevel" datetime="{{ e.year }}">{{ e.year }}</time>), 
+          <span itemprop="recognizedBy" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ e.institution }}</span></span> — 
+          <span itemprop="about">{{ e.field }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ site.data.resume.full_name }}",
+  "jobTitle": "{{ site.data.resume.headline }}",
+  "email": "mailto:{{ site.data.resume.contacts.email }}",
+  "telephone": "{{ site.data.resume.contacts.phone }}",
+  "sameAs": [
+    {% if site.social_links %}{% for s in site.social_links %}"{{ s.url }}"{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}
+  ]
+}
+</script>
+
+
