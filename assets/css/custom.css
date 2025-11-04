@@ -1,0 +1,11 @@
+.resume { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+.resume__header { margin-bottom: 1rem; }
+.resume h1 { margin: 0 0 .25rem 0; }
+.headline { opacity: .85; }
+.contacts { padding: 0; margin: 0; }
+.contacts ul { display: flex; gap: 1rem; flex-wrap: wrap; padding-left: 0; list-style: none; margin: 0; }
+section { margin-top: 2rem; }
+.job + .job { margin-top: 1rem; }
+@media (prefers-color-scheme: dark) { body { color-scheme: dark; } }
+
+

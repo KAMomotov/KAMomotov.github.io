@@ -1,0 +1,23 @@
+title: "Кирилл Момотов — Резюме"
+description: "Инженер-программист (Python, Junior) · Pro AV проекты · Jekyll"
+url: "" # позже подставится адрес GitHub Pages
+lang: ru
+theme: minima
+plugins:
+  - jekyll-seo-tag
+author:
+  name: "Кирилл Момотов"
+  email: "kmomotov@yandex.ru"
+minima:
+  skin: auto
+# Социальные ссылки (покажи в хедере/футере)
+social_links:
+  - title: "Telegram"
+    url: "https://t.me/kamomotov"
+  - title: "GitHub"
+    url: "https://github.com/<ВАШ_GITHUB>"
+# Навигация (если решишь добавить меню):
+# header_pages:
+#   - index.md
+
+
